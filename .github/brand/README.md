@@ -121,6 +121,13 @@ The captures live outside the repo (by default in the design-taste skill's
 viewport and downscaled to 480x300, into `cover/sites/`. `render.mjs` then
 needs only the repo.
 
+The wordmark on the cover is the logo, never retyped as text.
+`node .github/brand/cover/wordmark.mjs` derives `xias-wordmark-dark.svg` and
+`xias-wordmark-light.svg` from `xias-90s.svg` and `xias-90s-light.svg`: the same
+layers, with only the background rect removed and the box fitted to the ink, so
+it sits on the cover's canvas. The first site-wall cover replaced it with plain
+type; that was a mistake, and this is why the cover now loads the file.
+
 The left panel holds the wordmark, the one sentence, the install line, the
 agents, and a note of how many sites the wall shows out of how many were
 captured. The wall takes the rest, in seven staggered columns that bleed off
