@@ -168,7 +168,7 @@ const html = `<!DOCTYPE html>
   <div class="panel">
     <h1>XIAS</h1>
     <p class="lede">Design-system skills for coding agents. Your agent builds from any of ${fmt(stats.designSystems.indexed)} design systems, and ${stats.gates.total} checks measure what it builds.</p>
-    <p class="meta"><code>npx ux-ui-agent-skills init</code><span class="agents">Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider and MCP</span><span class="note">${fmt(chosen.length)} of the ${fmt(captured.length)} live sites the library was measured from.</span></p>
+    <p class="meta"><code>npx ux-ui-agent-skills@3.1.1 init</code><span class="agents">Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider and MCP</span><span class="note">${fmt(chosen.length)} of the ${fmt(captured.length)} live sites the library was measured from.</span></p>
   </div>
   <div class="wall" aria-label="${fmt(chosen.length)} captures of live sites from the library">
       ${wall}

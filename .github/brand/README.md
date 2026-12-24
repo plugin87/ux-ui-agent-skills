@@ -130,10 +130,13 @@ black intro) is skipped because it shows nothing. The social card keeps only
 the wordmark, the sentence and the install line, which is what stays legible
 at 1280x640.
 
-Three guards keep it honest: `npm test` checks the counts it states against the
+Four guards keep it honest: `npm test` checks the counts it states against the
 report and `stats.json`, checks that the site count matches the tiles drawn and
 that every tile file is in the repo, and `render.mjs` refuses to write a PNG in
-which any capture fails to load. Being a page, the kit's own gates run on it
+which any capture fails to load. The cover prints the pinned install command,
+which a release rewrites in the HTML but cannot redraw in a PNG, so
+`render.mjs` records the version it drew in `cover/rendered.json` and `npm test`
+fails once `package.json` moves past it: re-run both scripts after a version bump. Being a page, the kit's own gates run on it
 too (contrast in both themes, axe, states, slop tells, taste, spacing,
 overflow, hardcodes, emoji and dashes). `taste_audit` notes 84 equal blocks;
 the wall is a gallery by intent, and the wordmark is the one thing that leads.

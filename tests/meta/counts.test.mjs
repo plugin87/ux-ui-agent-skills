@@ -131,6 +131,12 @@ test('the brand cover states the counts the kit actually has', () => {
   assert.ok(Number(said[2].replace(/,/g, '')) <= stats.designSystems.measured, `cover.html says ${said[2]} captures; only ${stats.designSystems.measured} systems are measured`);
   const missing = tiles.filter(f => !existsSync(join(ROOT, '.github', 'brand', 'cover', f)));
   assert.deepEqual(missing, [], `cover.html shows captures that are not in the repo: ${missing.join(', ')}`);
+
+  // The PNGs print the pinned install command. A release rewrites the pin in
+  // cover.html but not in the images, so render.mjs records the version it drew.
+  const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const drawn = JSON.parse(readFileSync(join(ROOT, '.github', 'brand', 'cover', 'rendered.json'), 'utf8')).version;
+  assert.equal(drawn, version, `the cover PNGs were rendered at ${drawn}, the package is ${version}: run cover/build.mjs and cover/render.mjs`);
 });
 
 test('the brand README states the size every image actually is', () => {

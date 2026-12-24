@@ -4,7 +4,7 @@
 // The source defaults to cover.html; --out writes the PNGs elsewhere for a
 // comparison without touching the committed covers.
 import { chromium } from 'playwright';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
@@ -54,6 +54,13 @@ for (const theme of ['dark', 'light']) {
   await page.close();
 }
 await browser.close();
+// The cover prints the pinned install command, and pin_version.mjs rewrites the
+// HTML on a release but cannot redraw a PNG. rendered.json records the version
+// the PNGs were drawn at, and npm test fails once package.json moves past it.
+if (!outDir) {
+  const { version } = JSON.parse(readFileSync(join(here, '..', '..', '..', 'package.json'), 'utf8'));
+  writeFileSync(join(here, 'rendered.json'), JSON.stringify({ version }, null, 2) + '\n');
+}
 if (!outDir) {
   copyFileSync(join(brand, 'xias-cover-dark.png'), join(brand, '..', 'images', 'hero.png'));
   console.log('copied dark cover to .github/images/hero.png');
