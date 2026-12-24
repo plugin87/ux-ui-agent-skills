@@ -1,0 +1,51 @@
+/* plate.css: the README figures share the cover's canvas, type and rules
+   (.github/brand/cover/build.mjs). One gutter, one caption shape, no radius. */
+:root {
+  --bg: #0c0c0b;
+  --ink: #edebe5;
+  --ink-2: #a19d94;
+  --rule: #2e2d29;
+  /* Thai labels fall through to a Thai face; 1.35 leading is what Sukhumvit Set needs */
+  --font: Inter, -apple-system, "SF Pro Display", "Helvetica Neue", "Sukhumvit Set", "Noto Sans Thai", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --canvas-w: 1920px;
+  --margin: 64px;
+  --gutter: 32px;
+  --row-gap: 48px;
+  --caption-gap: 16px;
+  --caption-line-gap: 4px;
+  --t-label: 30px;
+  --t-note: 22px;
+}
+[data-theme="light"] {
+  --bg: #f2f0ea;
+  --ink: #141412;
+  --ink-2: #57534b;
+  --rule: #d3cfc5;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+main {
+  inline-size: var(--canvas-w);
+  padding: var(--margin);
+  display: grid;
+  row-gap: var(--row-gap);
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+figure { display: grid; grid-template-rows: auto auto; row-gap: var(--caption-gap); min-inline-size: 0; }
+img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--rule);
+}
+figcaption { display: grid; row-gap: var(--caption-line-gap); min-inline-size: 0; }
+.label { font-size: var(--t-label); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; white-space: nowrap; }
+.note { font-family: var(--mono); font-size: var(--t-note); line-height: 1.4; color: var(--ink-2); white-space: nowrap; }

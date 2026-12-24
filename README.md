@@ -96,35 +96,30 @@ These are screenshots of the files in `examples/`, taken by
 theme toggle: twenty product screens, five websites, every component harness and
 an iPhone Duo simulator.
 
-<table>
-<tr>
-<td width="50%"><img src=".github/images/dashboard-light.png" alt="Atlas revenue console in light theme: sidebar navigation, a hero net-recurring-revenue figure with a weekly bar chart, retention and churn cards, a donut of revenue by plan, an account ranking, regional sparklines, a sortable renewals table and an activity feed"></td>
-<td width="50%"><img src=".github/images/dashboard-dark.png" alt="The same Atlas console in dark theme, rendered from the same token theme with no per-page palette"></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-atlas-light.png">
+  <img src=".github/images/plate-atlas-dark.png" width="100%" alt="Atlas revenue console in light and dark theme side by side: sidebar navigation, a hero net-recurring-revenue figure with a weekly bar chart, retention and churn cards, a donut of revenue by plan, account ranking, regional sparklines, a renewals table and an activity feed">
+</picture>
 
 **Atlas** is one HTML file built only from the kit's tokens and rules. The hero
 figure leads at 3x the body size, the three breakdowns are three different
 shapes rather than three identical cards, the range tabs move the numbers, and
 the table headers really sort. [Open it.](https://plugin87.github.io/ux-ui-agent-skills/showcase/)
 
-<img src=".github/images/terminal-dark.png" alt="Meridian Terminal: a trading desk screen with a market ticker, candlestick chart with volume and moving average, order book with depth bars, cumulative depth curve, time and sales tape, watchlist sparklines, stacked area allocation, waterfall attribution, bubble chart and a correlation matrix">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-terminal-light.png">
+  <img src=".github/images/plate-terminal-dark.png" width="100%" alt="Meridian Terminal: a trading desk with a market ticker, candlestick chart with volume and moving average, order book with depth bars, cumulative depth curve, time and sales tape, watchlist sparklines, allocation and P and L attribution">
+</picture>
 
 **Meridian Terminal** is the density test: ten chart types on one screen, every
 one inline SVG drawn from the same tokens, with no chart library.
 [Open it](https://plugin87.github.io/ux-ui-agent-skills/terminal/), or build one
 with `/data-dashboard`.
 
-<table>
-<tr>
-<td width="50%"><img src=".github/images/reference-app-light.png" alt="Reference app in light theme: an Analytics screen led by one hero revenue metric, three smaller stats beneath it, a settings form, and a red Delete account action"></td>
-<td width="50%"><img src=".github/images/reference-app-dark.png" alt="The same Analytics screen in dark theme, rendered from the same token theme with no per-page palette"></td>
-</tr>
-<tr>
-<td><img src=".github/images/button-states-light.png" alt="Button harness in light theme showing primary, disabled, loading, secondary, danger and toggle states side by side"></td>
-<td><img src=".github/images/button-states-dark.png" alt="The same button states in dark theme, with the destructive action still wearing the danger variant"></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-reference-light.png">
+  <img src=".github/images/plate-reference-dark.png" width="100%" alt="The reference Analytics screen in light and dark theme, led by one hero revenue metric with three smaller stats, a settings form and a red Delete account action; below it the button harness in both themes showing primary, disabled, loading, secondary, danger and toggle states">
+</picture>
 
 One theme, two modes, no per-page palette. The destructive action wears the
 danger variant everywhere, and loading keeps full strength with a spinner
@@ -134,30 +129,14 @@ critic enforces.
 ### Pages built with it
 
 Five websites and twenty product screens, each one HTML file on the same token
-theme, each passing the same gates. Click any of them to open it live.
+theme, each passing the same gates. Twelve of them:
 
-<table>
-<tr>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/store/index.html"><img src="examples/thumbs/site-store.png" alt="A furniture shop: product grid, filters and a repairs tile at the end of the row"></a><br><b>Pellwood</b>, furniture store</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/journal/index.html"><img src="examples/thumbs/site-journal.png" alt="A Thai editorial article about homes built to let floodwater through"></a><br><b>แผ่นดินต่ำ</b>, Thai long-form journal</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/gov/index.html"><img src="examples/thumbs/site-gov.png" alt="A Thai government page for renewing a small-shop licence, with the steps and documents listed"></a><br><b>Permit renewal</b>, Thai government service</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/launch/index.html"><img src="examples/thumbs/site-launch.png" alt="A product launch page for a hardware product"></a><br><b>Plinth by Nordun</b>, product launch</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/local/index.html"><img src="examples/thumbs/site-local.png" alt="A Northern Thai restaurant page with menu, hours and location"></a><br><b>Ton Makham</b>, restaurant</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/banking.html"><img src="examples/thumbs/tpl-banking.png" alt="A bank accounts screen with balances and recent transactions"></a><br><b>Harbor Bank</b>, accounts</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/crm.html"><img src="examples/thumbs/tpl-crm.png" alt="A CRM pipeline board of deals by stage"></a><br><b>Cadence CRM</b>, sales pipeline</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/emr.html"><img src="examples/thumbs/tpl-emr.png" alt="A clinical patient chart with vitals, medications and notes"></a><br><b>Meridian Health</b>, patient chart</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/atc.html"><img src="examples/thumbs/tpl-atc.png" alt="An air traffic control approach sector console"></a><br><b>Nordvik Control</b>, air traffic approach</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/genomics.html"><img src="examples/thumbs/tpl-genomics.png" alt="A clinical genomics screen reviewing BRCA2 variants"></a><br><b>Helix Genomics</b>, variant review</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/daw.html"><img src="examples/thumbs/tpl-daw.png" alt="A digital audio workstation session with tracks and a mixer"></a><br><b>Verge Audio</b>, music session</td>
-<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/weather.html"><img src="examples/thumbs/tpl-weather.png" alt="A weather forecaster desk with charts and warnings"></a><br><b>Aldren Head</b>, forecast desk</td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-gallery-light.png">
+  <img src=".github/images/plate-gallery-dark.png" width="100%" alt="Twelve pages built with the kit in a four by three grid: Pellwood furniture store, a Thai long-form journal, a Thai government permit renewal, Plinth by Nordun product launch, Ton Makham restaurant, Harbor Bank accounts, Cadence CRM pipeline, Meridian Health patient chart, Nordvik Control air traffic approach, Helix Genomics variant review, Verge Audio music session and Aldren Head forecast desk">
+</picture>
+
+Open them live: [Pellwood](https://plugin87.github.io/ux-ui-agent-skills/sites/store/index.html), [แผ่นดินต่ำ](https://plugin87.github.io/ux-ui-agent-skills/sites/journal/index.html), [Permit renewal](https://plugin87.github.io/ux-ui-agent-skills/sites/gov/index.html), [Plinth by Nordun](https://plugin87.github.io/ux-ui-agent-skills/sites/launch/index.html), [Ton Makham](https://plugin87.github.io/ux-ui-agent-skills/sites/local/index.html), [Harbor Bank](https://plugin87.github.io/ux-ui-agent-skills/templates/banking.html), [Cadence CRM](https://plugin87.github.io/ux-ui-agent-skills/templates/crm.html), [Meridian Health](https://plugin87.github.io/ux-ui-agent-skills/templates/emr.html), [Nordvik Control](https://plugin87.github.io/ux-ui-agent-skills/templates/atc.html), [Helix Genomics](https://plugin87.github.io/ux-ui-agent-skills/templates/genomics.html), [Verge Audio](https://plugin87.github.io/ux-ui-agent-skills/templates/daw.html), [Aldren Head](https://plugin87.github.io/ux-ui-agent-skills/templates/weather.html).
 
 ---
 
@@ -169,16 +148,10 @@ style block. `.github/brand/apply/build.mjs` reads every value in that block fro
 `design-systems/library/<name>/DESIGN.md`, the spec measured from that brand's
 live site, and types no colour of its own.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>Before</b>: the kit's default theme<br><img src=".github/images/reference-app-light.png" alt="The reference Analytics screen in the kit's default theme: white page, blue primary button, gray borders, rounded cards"></td>
-<td width="50%" valign="top"><b>After</b>: Linear<br><img src=".github/images/applied-linear-app.png" alt="The same Analytics screen with Linear's measured tokens: near-black canvas, light gray pill buttons with dark text, hairline borders, a red Delete account button with white text"></td>
-</tr>
-<tr>
-<td valign="top"><b>After</b>: Stripe<br><img src=".github/images/applied-stripe.png" alt="The same Analytics screen with Stripe's measured tokens: navy ink, Stripe purple primary button and toggle, 4px button corners and pale blue borders"></td>
-<td valign="top"><b>After</b>: Vercel<br><img src=".github/images/applied-vercel.png" alt="The same Analytics screen with Vercel's measured tokens: off-white canvas, near-black pill buttons and toggle, gray text and borders"></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-apply-light.png">
+  <img src=".github/images/plate-apply-dark.png" width="100%" alt="The same Analytics screen four times: the kit default theme, then re-themed with the measured tokens of Linear (near-black canvas, light pill buttons), Stripe (navy ink, purple primary, 4px corners) and Vercel (off-white canvas, near-black pill buttons), each with a red Delete account button">
+</picture>
 
 All three pass real-render contrast in every state, axe-core, token by intent,
 spacing and responsive from 280px. The first Linear build did not: Linear's
@@ -200,12 +173,10 @@ real sites draw it that way is not verified.
 Left: a dashboard written the way a model writes it when nothing stops it. Right:
 the reference app in this repo.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>Statistical defaults</b><br><img src=".github/images/before-slop.png" alt="A generated-looking analytics dashboard: purple gradient header with emoji, four identical stat cards, grey low-contrast labels, tiny icon buttons, and a blue Delete Account button"></td>
-<td width="50%" valign="top"><b>Built to the rules</b><br><img src=".github/images/reference-app-light.png" alt="The same dashboard built to the kit's rules: one hero revenue metric leading, three smaller stats, a settings panel, and a red Delete account action"></td>
-</tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/images/plate-gates-light.png">
+  <img src=".github/images/plate-gates-dark.png" width="100%" alt="Left: a generated-looking analytics dashboard with a purple gradient header and emoji, four identical stat cards, low-contrast labels, tiny icon buttons and a blue Delete Account button. Right: the same dashboard built to the kit rules, led by one hero revenue metric, with a red Delete account action">
+</picture>
 
 The left page is `tests/fixtures/bad/slop-screen.html`. What the gates print
 about it:
