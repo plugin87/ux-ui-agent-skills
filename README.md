@@ -53,6 +53,14 @@ the kit makes; `npx ux-ui-agent-skills@3.1.1 init --dry-run` prints the file
 list and changes nothing. Every route, and what each one leaves out:
 [docs/INSTALL.md](docs/INSTALL.md).
 
+**Where a skill finds the kit's files.** A plugin is unpacked outside your
+project, so no skill names a kit file from the repo root. Every script, doc and
+token it opens is written as `${CLAUDE_SKILL_DIR}/../../../<path>`, which is the
+plugin root under `/plugin install` and your project root after `init`, the two
+places the kit actually is. `python3 scripts/validate_instruction_surface.py`
+and `python3 scripts/measure_install_paths.py --gate` fail the build if a bare
+`scripts/...` path comes back (#9).
+
 Then ask for what you want, and the right skill loads itself:
 
 ```text
