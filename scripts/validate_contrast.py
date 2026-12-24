@@ -25,6 +25,7 @@ PAIRS = [
     ("semantic.text.secondary", "semantic.surface.page", 4.5, "secondary text on page"),
     ("semantic.text.link",      "semantic.surface.page", 4.5, "link on page"),
     ("semantic.text.on-action", "semantic.action.primary", 4.5, "text on primary action"),
+    ("semantic.text.on-destructive", "semantic.action.destructive", 4.5, "text on destructive action"),
     ("semantic.border.strong",  "semantic.surface.page", 3.0, "essential control border (WCAG 1.4.11)"),
 ]
 

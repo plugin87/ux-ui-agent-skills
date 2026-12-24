@@ -8,7 +8,7 @@
 /* === theme.css (the ONE shared token theme) === */
 :root{
   --color-surface-page:#ffffff;--color-surface-card:#ffffff;--color-surface-raised:#f9fafb;
-  --color-text-primary:#111827;--color-text-secondary:#4b5563;--color-text-on-action:#ffffff;
+  --color-text-primary:#111827;--color-text-secondary:#4b5563;--color-text-on-action:#ffffff;--color-text-on-destructive:#ffffff;
   --color-action-primary:#2563eb;--color-action-primary-hover:#1d4ed8;
   --color-action-destructive:#dc2626;--color-action-destructive-hover:#b91c1c;
   --color-border-default:#e5e7eb;--color-border-strong:#6b7280;--color-text-link:#2563eb;
@@ -67,7 +67,7 @@ body{margin:0;font-family:var(--font-sans);background:var(--color-surface-page);
 .btn--secondary:hover{background:var(--color-surface-raised)}
 .btn--secondary:focus-visible{box-shadow:inset 0 0 0 1px var(--color-border-strong),var(--shadow-focus-ring)}
 /* danger - destructive token (red), white text 4.8:1; for Delete/Remove only */
-.btn--danger{background:var(--color-action-destructive);color:var(--color-text-on-action)}
+.btn--danger{background:var(--color-action-destructive);color:var(--color-text-on-destructive)}
 .btn--danger:hover{background:var(--color-action-destructive-hover)}
 .section{background:var(--color-surface-card);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--space-6);margin-block-end:var(--space-6)}
 .field{display:grid;min-inline-size:0;gap:var(--space-2);margin-block-end:var(--space-5)}

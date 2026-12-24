@@ -41,6 +41,11 @@ const SHOTS = [
   // the before/after pair: the statistical defaults, and the same screen built to the rules
   ['tests/fixtures/bad/slop-screen.html',     'before-slop.png',          'light', [1280, 1000], false],
   ['examples/terminal/index.html',            'terminal-dark.png',        'dark',  [1600, 1750], false],
+  // the same reference app with only its token layer swapped for three library
+  // specs (.github/brand/apply/build.mjs), at the reference app's own size
+  ['.github/brand/apply/linear-app.html',     'applied-linear-app.png',   'dark',  [1280, 1000], true],
+  ['.github/brand/apply/stripe.html',         'applied-stripe.png',       'light', [1280, 1000], true],
+  ['.github/brand/apply/vercel.html',         'applied-vercel.png',       'light', [1280, 1000], true],
   // GitHub's social preview: 2:1, uploaded by hand in Settings -> General.
   // It is never shown inline in the README, so --check exempts it below. Its
   // source is a real card built from the token theme and three screens that
