@@ -121,6 +121,13 @@ The captures live outside the repo (by default in the design-taste skill's
 viewport and downscaled to 480x300, into `cover/sites/`. `render.mjs` then
 needs only the repo.
 
+The wordmark on the cover is the logo, never retyped as text.
+`node .github/brand/cover/wordmark.mjs` derives `xias-wordmark-dark.svg` and
+`xias-wordmark-light.svg` from `xias-90s.svg` and `xias-90s-light.svg`: the same
+layers, with only the background rect removed and the box fitted to the ink, so
+it sits on the cover's canvas. The first site-wall cover replaced it with plain
+type; that was a mistake, and this is why the cover now loads the file.
+
 The left panel holds the wordmark, the one sentence, the install line, the
 agents, and a note of how many sites the wall shows out of how many were
 captured. The wall takes the rest, in seven staggered columns that bleed off
@@ -198,3 +205,17 @@ script. `node scripts/screenshot_docs.mjs --only=applied-linear-app.png,applied-
 shoots them. `tests/meta/applied-pages.test.mjs` fails if a page drifts from
 `preview.html` or carries a colour its spec does not contain, so re-run the
 build after any change to the reference app.
+
+## README figures: `plates/`
+
+Every figure in the README below the cover is one plate: real screenshots from
+`.github/images` and `examples/thumbs` set on the cover's canvas, with one
+gutter, one crop ratio per row and a two-line caption (name, then file path) on
+every tile. GitHub draws a table around README images that cannot be styled
+(cell borders, zebra rows, captions that wrap to uneven heights), so no README
+image sits in a table. `node .github/brand/plates/build.mjs` writes the plate
+pages from the `PLATES` list, and `node .github/brand/plates/render.mjs [name]`
+draws each one dark and light to `.github/images/plate-<name>-<theme>.png`,
+refusing to write a plate with a screenshot that did not load. Re-run both
+after `scripts/screenshot_docs.mjs` refreshes a shot. `screenshot_docs --check`
+counts a shot used by a plate the README shows as shown.

@@ -120,6 +120,16 @@ const NOT_INLINE = new Set(['social-preview.png']);
 function check() {
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
   const referenced = new Set([...readme.matchAll(/\.github\/images\/([\w.-]+\.png)/g)].map(m => m[1]));
+  /* The README shows most shots inside a plate (.github/brand/plates), one
+     composed image per figure, so a shot a plate the README shows uses counts
+     as shown. */
+  const PLATES = join(ROOT, '.github', 'brand', 'plates');
+  if (existsSync(PLATES)) {
+    for (const f of readdirSync(PLATES).filter(f => f.endsWith('.html'))) {
+      if (!referenced.has(`plate-${f.slice(0, -5)}-dark.png`)) continue;
+      for (const m of readFileSync(join(PLATES, f), 'utf8').matchAll(/images\/([\w.-]+\.png)/g)) referenced.add(m[1]);
+    }
+  }
   const onDisk = existsSync(OUT) ? new Set(readdirSync(OUT).filter(f => f.endsWith('.png'))) : new Set();
   const declared = new Set([...SHOTS.map(s => s[1]), ...COPIES.map(c => c[1])]);
   const issues = [];

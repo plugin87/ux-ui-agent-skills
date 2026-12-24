@@ -103,7 +103,7 @@ const html = `<!DOCTYPE html>
     --tile-w: 216px;
     --tile-gap: 12px;
     --stagger: 64px;
-    --t-mark: 168px;
+    --t-mark: 460px;
     --t-lede: 34px;
     --t-cmd: 26px;
     --t-meta: 22px;
@@ -138,7 +138,12 @@ const html = `<!DOCTYPE html>
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     row-gap: var(--stack);
   }
-  h1 { font-size: var(--t-mark); font-weight: 800; line-height: 0.8; letter-spacing: -0.05em; }
+  /* The XIAS wordmark is the logo (.github/brand/xias-wordmark-*.svg), never
+     retyped as text: one file per theme, shown by the cover's theme. */
+  h1 { line-height: 0; }
+  .mark { display: block; inline-size: var(--t-mark); block-size: auto; }
+  .mark-light, [data-theme="light"] .mark-dark { display: none; }
+  [data-theme="light"] .mark-light { display: block; }
   .lede { font-size: var(--t-lede); line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
   .meta { grid-row: 4; font-size: var(--t-meta); line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
   .meta code { display: block; font-family: var(--mono); font-size: var(--t-cmd); color: var(--ink); margin-block-end: var(--stack); }
@@ -166,7 +171,7 @@ const html = `<!DOCTYPE html>
 <body>
 <main>
   <div class="panel">
-    <h1>XIAS</h1>
+    <h1><img class="mark mark-dark" src="../xias-wordmark-dark.svg" alt="XIAS"><img class="mark mark-light" src="../xias-wordmark-light.svg" alt="XIAS"></h1>
     <p class="lede">Design-system skills for coding agents. Your agent builds from any of ${fmt(stats.designSystems.indexed)} design systems, and ${stats.gates.total} checks measure what it builds.</p>
     <p class="meta"><code>npx ux-ui-agent-skills@3.1.1 init</code><span class="agents">Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider and MCP</span><span class="note">${fmt(chosen.length)} of the ${fmt(captured.length)} live sites the library was measured from.</span></p>
   </div>
