@@ -13,7 +13,7 @@ Instructions, design tokens, 26 runnable skills and 2,144 design systems (2,087 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/brand/xias-cover-dark.png">
   <source media="(prefers-color-scheme: light)" srcset=".github/brand/xias-cover-light.png">
-  <img src=".github/images/hero.png" alt="XIAS: design-system doctrine for coding agents. 52 objective gates, 34 of which open a real browser: WCAG contrast in every state, axe roles and landmarks, keyboard, target size, reduced motion, no horizontal overflow at 280, token by intent, screen economy. 2,144 design systems, 52 component specs, 26 runnable skills, 14 DTCG token files, 16 framework adapters. Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider, MCP." width="900">
+  <img src=".github/images/hero.png" alt="XIAS. Design-system skills for coding agents. Your agent builds from any of 2,144 design systems, and 52 checks measure what it builds. Install with npx ux-ui-agent-skills init; works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider and MCP. To the right, a wall of 84 of the 2,075 live sites the library was measured from." width="900">
 </picture>
 
 <br>

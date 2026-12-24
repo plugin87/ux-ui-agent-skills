@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XIAS: design-system skills for coding agents</title>
+<style>
+  :root {
+    --bg: #0c0c0b;
+    --panel: #0c0c0b;
+    --ink: #edebe5;
+    --ink-2: #a19d94;
+    --rule: #2e2d29;
+    --font: Inter, -apple-system, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    --canvas-w: 1920px;
+    --canvas-h: 1000px;
+    --margin: 64px;
+    --panel-w: 660px;
+    --tile-w: 216px;
+    --tile-gap: 12px;
+    --stagger: 64px;
+    --t-mark: 168px;
+    --t-lede: 34px;
+    --t-cmd: 26px;
+    --t-meta: 22px;
+    --stack: 24px;
+  }
+  [data-theme="light"] {
+    --bg: #f2f0ea;
+    --panel: #f2f0ea;
+    --ink: #141412;
+    --ink-2: #57534b;
+    --rule: #d3cfc5;
+  }
+  [data-format="social"] { --canvas-h: 960px; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); }
+  body { color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  main {
+    position: relative;
+    inline-size: var(--canvas-w);
+    block-size: var(--canvas-h);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: var(--panel-w) minmax(0, 1fr);
+    grid-template-rows: var(--canvas-h);
+  }
+  .panel {
+    position: relative;
+    z-index: 1;
+    background: var(--panel);
+    padding: var(--margin);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    row-gap: var(--stack);
+  }
+  h1 { font-size: var(--t-mark); font-weight: 800; line-height: 0.8; letter-spacing: -0.05em; }
+  .lede { font-size: var(--t-lede); line-height: 1.22; letter-spacing: -0.015em; text-wrap: balance; }
+  .meta { grid-row: 4; font-size: var(--t-meta); line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
+  .meta code { display: block; font-family: var(--mono); font-size: var(--t-cmd); color: var(--ink); margin-block-end: var(--stack); }
+  .meta .note { display: block; margin-block-start: var(--stack); padding-block-start: var(--stack); border-block-start: 1px solid var(--rule); }
+  .wall {
+    display: flex;
+    gap: var(--tile-gap);
+    padding-inline-start: var(--tile-gap);
+    margin-block-start: calc(var(--stagger) * -2);
+    align-self: start;
+  }
+  .col { display: flex; flex-direction: column; gap: var(--tile-gap); flex: 0 0 var(--tile-w); }
+  .col:nth-child(even) { margin-block-start: var(--stagger); }
+  .col img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+  }
+  [data-format="social"] .agents, [data-format="social"] .note { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1>XIAS</h1>
+    <p class="lede">Design-system skills for coding agents. Your agent builds from any of 2,144 design systems, and 52 checks measure what it builds.</p>
+    <p class="meta"><code>npx ux-ui-agent-skills init</code><span class="agents">Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity, Aider and MCP</span><span class="note">84 of the 2,075 live sites the library was measured from.</span></p>
+  </div>
+  <div class="wall" aria-label="84 captures of live sites from the library">
+      <div class="col"><img src="sites/colodee-digital-network.jpg" alt="COLODEE DIGITAL NETWORK" width="480" height="300"><img src="sites/ui-kitten.jpg" alt="UI Kitten" width="480" height="300"><img src="sites/engie.jpg" alt="ENGIE" width="480" height="300"><img src="sites/thai-union.jpg" alt="Thai Union Group" width="480" height="300"><img src="sites/seven-eleven-th.jpg" alt="7-Eleven Thailand" width="480" height="300"><img src="sites/aim-ai-modernism-of-kharkiv.jpg" alt="AIM: AI Modernism of Kharkiv" width="480" height="300"><img src="sites/rappi.jpg" alt="Rappi" width="480" height="300"><img src="sites/flyio.jpg" alt="Fly.io" width="480" height="300"><img src="sites/jt-express-thailand.jpg" alt="J&amp;T Express Thailand" width="480" height="300"><img src="sites/oxford-university.jpg" alt="University of Oxford" width="480" height="300"><img src="sites/jam-area.jpg" alt="Jam Area" width="480" height="300"><img src="sites/mobbin.jpg" alt="Mobbin" width="480" height="300"></div>
+      <div class="col"><img src="sites/booking.jpg" alt="Booking.com" width="480" height="300"><img src="sites/mindmarket.jpg" alt="MindMarket" width="480" height="300"><img src="sites/eventpop.jpg" alt="Eventpop" width="480" height="300"><img src="sites/vtex-styleguide.jpg" alt="VTEX" width="480" height="300"><img src="sites/dwr.jpg" alt="Design Within Reach" width="480" height="300"><img src="sites/glyphic-biotechnologies.jpg" alt="Glyphic Biotechnologies" width="480" height="300"><img src="sites/siam-rath.jpg" alt="Siam Rath (สยามรัฐออนไลน์)" width="480" height="300"><img src="sites/bosch.jpg" alt="Bosch" width="480" height="300"><img src="sites/easy-tomorrow-brand-website.jpg" alt="EASY TOMORROW" width="480" height="300"><img src="sites/scb.jpg" alt="SCB (Siam Commercial Bank)" width="480" height="300"><img src="sites/vue-ds.jpg" alt="Vue Design System" width="480" height="300"><img src="sites/artefakt.jpg" alt="Artefakt" width="480" height="300"></div>
+      <div class="col"><img src="sites/copilot-money.jpg" alt="Copilot Money" width="480" height="300"><img src="sites/rolls-royce-motor-cars.jpg" alt="Rolls-Royce Motor Cars" width="480" height="300"><img src="sites/advice.jpg" alt="Advice IT" width="480" height="300"><img src="sites/the-momentum.jpg" alt="The Momentum" width="480" height="300"><img src="sites/thai-airasia.jpg" alt="AirAsia MOVE" width="480" height="300"><img src="sites/agoda.jpg" alt="Agoda" width="480" height="300"><img src="sites/cockroach-labs.jpg" alt="Cockroach Labs" width="480" height="300"><img src="sites/edoardo-lunardi.jpg" alt="Edoardo Lunardi" width="480" height="300"><img src="sites/mastercard.jpg" alt="Mastercard" width="480" height="300"><img src="sites/ais.jpg" alt="AIS" width="480" height="300"><img src="sites/bang-olufsen.jpg" alt="Bang &amp; Olufsen" width="480" height="300"><img src="sites/scg-express.jpg" alt="SCG Express" width="480" height="300"></div>
+      <div class="col"><img src="sites/thoresen-thai-agencies-public-company-limited.jpg" alt="Thoresen Thai Agencies (TTA)" width="480" height="300"><img src="sites/der-spiegel.jpg" alt="DER SPIEGEL" width="480" height="300"><img src="sites/muji.jpg" alt="MUJI" width="480" height="300"><img src="sites/channel-9-mcot-hd.jpg" alt="MCOT TV (9 MCOT HD)" width="480" height="300"><img src="sites/digitalocean.jpg" alt="DigitalOcean" width="480" height="300"><img src="sites/jobtopgun.jpg" alt="JobTopGun" width="480" height="300"><img src="sites/dulcedo.jpg" alt="Dulcedo" width="480" height="300"><img src="sites/clay.jpg" alt="Clay" width="480" height="300"><img src="sites/bright-biotech.jpg" alt="Bright Biotech" width="480" height="300"><img src="sites/letude-creative-studio.jpg" alt="L'Étude" width="480" height="300"><img src="sites/bun.jpg" alt="Bun" width="480" height="300"><img src="sites/chao-phraya-express-boat.jpg" alt="Chao Phraya Express Boat" width="480" height="300"></div>
+      <div class="col"><img src="sites/ally-reit.jpg" alt="ALLY REIT" width="480" height="300"><img src="sites/gopro.jpg" alt="GoPro" width="480" height="300"><img src="sites/danone.jpg" alt="Danone" width="480" height="300"><img src="sites/denmark-gov.jpg" alt="Danish Government (Digitaliseringsstyrelsen)" width="480" height="300"><img src="sites/postman.jpg" alt="Postman" width="480" height="300"><img src="sites/savor.jpg" alt="Savor" width="480" height="300"><img src="sites/nikon.jpg" alt="Nikon" width="480" height="300"><img src="sites/aei.jpg" alt="AI Energy" width="480" height="300"><img src="sites/cappen-4.jpg" alt="Cappen" width="480" height="300"><img src="sites/seacon-bangkae.jpg" alt="Seacon Bangkae" width="480" height="300"><img src="sites/silkspan.jpg" alt="Silkspan" width="480" height="300"><img src="sites/cerebrium.jpg" alt="Cerebrium" width="480" height="300"></div>
+      <div class="col"><img src="sites/linktree.jpg" alt="Linktree" width="480" height="300"><img src="sites/aventura-dental-arts.jpg" alt="Aventura Dental Arts" width="480" height="300"><img src="sites/thermo-fisher.jpg" alt="Thermo Fisher Scientific" width="480" height="300"><img src="sites/metrabyte-datacenter.jpg" alt="Metrabyte Cloud (เมทราไบต์ คลาวด์)" width="480" height="300"><img src="sites/ariakit.jpg" alt="Ariakit" width="480" height="300"><img src="sites/yale-university.jpg" alt="Yale University" width="480" height="300"><img src="sites/siemens-healthineers.jpg" alt="Siemens Healthineers" width="480" height="300"><img src="sites/redhat-vanilla.jpg" alt="Canonical Ubuntu" width="480" height="300"><img src="sites/mg-thailand.jpg" alt="MG Cars Thailand" width="480" height="300"><img src="sites/sena.jpg" alt="Sena Development" width="480" height="300"><img src="sites/olipop.jpg" alt="OLIPOP" width="480" height="300"><img src="sites/kononenko-architectural-bureau.jpg" alt="Kononenko Architectural Bureau" width="480" height="300"></div>
+      <div class="col"><img src="sites/heidelberg-ccus.jpg" alt="Heidelberg Materials CCUS Experience" width="480" height="300"><img src="sites/v0.jpg" alt="v0" width="480" height="300"><img src="sites/launchdarkly.jpg" alt="LaunchDarkly" width="480" height="300"><img src="sites/nothin.jpg" alt="NOTHIN'" width="480" height="300"><img src="sites/alibaba.jpg" alt="Alibaba.com" width="480" height="300"><img src="sites/cj-more.jpg" alt="CJ MORE" width="480" height="300"><img src="sites/lightnet.jpg" alt="Lightnet" width="480" height="300"><img src="sites/equinox.jpg" alt="Equinox" width="480" height="300"><img src="sites/new-balance.jpg" alt="New Balance" width="480" height="300"><img src="sites/impact-growth-reit.jpg" alt="IMPACT Arena, Exhibition and Convention Center" width="480" height="300"><img src="sites/lyft.jpg" alt="Lyft" width="480" height="300"><img src="sites/radaville.jpg" alt="Radaville Studio" width="480" height="300"></div>
+  </div>
+</main>
+</body>
+</html>
