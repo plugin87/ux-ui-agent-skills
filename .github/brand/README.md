@@ -89,8 +89,8 @@ it is a metal ramp with a hard horizon, not a two-stop violet wash.
 
 | File | Size | Use |
 |---|---|---|
-| `xias-cover-dark.png` | 1920x1000 | README header, dark theme |
-| `xias-cover-light.png` | 1920x1000 | README header, light theme |
+| `xias-cover-dark.png` | 3840x2000 | README header, dark theme |
+| `xias-cover-light.png` | 3840x2000 | README header, light theme |
 | `xias-social.png` | 1280x640 | GitHub social preview, exact size GitHub wants |
 | `wallpaper/xias-macbook-air-13.png` | 2560x1664 | desktop |
 | `wallpaper/xias-macbook-pro-14.png` | 3024x1964 | desktop |
@@ -107,12 +107,48 @@ stale the first time an image is re-rendered at another size - which is what
 happened to the row this one replaced: it still said 1920x945 for a cover that
 had been 1920x1000 for two commits, and named a file that no longer existed.
 
-The cover replaced a fake code window beside six identical feature cards. That
-is the 2021 dev-tool landing page, and it is also a composition this kit's own
-doctrine calls a defect: equal-weight cards give the eye nowhere to land. The
-mark leads now, one sentence says what it is, and the rainbow appears exactly
-once more as the rule between the claim and the counts - accent as structure
-rather than decoration.
+The cover is a wall of the live sites the library was measured from, and a
+page rather than a drawing. `cover/build.mjs` writes `cover/cover.html` from
+`design-systems/library.json`, `stats.json` and the site captures taken when
+each system was measured; `cover/render.mjs` renders it to the two covers at 2x
+and to the social card, and refreshes `hero.png`:
+
+    node .github/brand/cover/build.mjs [--refs <dir of captures>]
+    node .github/brand/cover/render.mjs
+
+The captures live outside the repo (by default in the design-taste skill's
+`ref/` folder), so `build.mjs` copies the tiles it uses, cropped to the first
+viewport and downscaled to 480x300, into `cover/sites/`. `render.mjs` then
+needs only the repo.
+
+The left panel holds the wordmark, the one sentence, the install line, the
+agents, and a note of how many sites the wall shows out of how many were
+captured. The wall takes the rest, in seven staggered columns that bleed off
+the edges. Tiles are picked by a fixed hash of the slug, not by hand, and a
+capture whose first viewport is close to one flat colour (a blank loader, a
+black intro) is skipped because it shows nothing. The social card keeps only
+the wordmark, the sentence and the install line, which is what stays legible
+at 1280x640.
+
+Four guards keep it honest: `npm test` checks the counts it states against the
+report and `stats.json`, checks that the site count matches the tiles drawn and
+that every tile file is in the repo, and `render.mjs` refuses to write a PNG in
+which any capture fails to load. The cover prints the pinned install command,
+which a release rewrites in the HTML but cannot redraw in a PNG, so
+`render.mjs` records the version it drew in `cover/rendered.json` and `npm test`
+fails once `package.json` moves past it: re-run both scripts after a version bump. Being a page, the kit's own gates run on it
+too (contrast in both themes, axe, states, slop tells, taste, spacing,
+overflow, hardcodes, emoji and dashes). `taste_audit` notes 84 equal blocks;
+the wall is a gallery by intent, and the wordmark is the one thing that leads.
+
+It replaced a stacked-rainbow wordmark over five stat cards, which readers
+called untrustworthy. Four rebuilds were turned down on the way: a terminal
+receipt, a bento of five recreated sites, a typographic index of every system
+name, and a grid of measured page and button colours. Each one described the
+library; this one shows it.
+
+The sites on the wall belong to their owners. They are shown as the sources
+the library's specs were measured from.
 
 Wallpapers are rendered at each panel's native resolution rather than one image
 stretched, because a stretched stack turns its banding into stair-steps. The
@@ -144,7 +180,8 @@ the renderer, the PNG everywhere else.
 
 ## Regenerating
 
-Both sets come out of generator scripts rather than an editor, so the maths is
+The cover and social card come from `cover/render.mjs`, above. The marks
+come out of generator scripts rather than an editor, so the maths is
 reproducible and the colours cannot drift from the tokens. The generators are
 not committed; the SVGs are small and readable enough to edit directly, and a
 generator nobody runs is a file that rots.

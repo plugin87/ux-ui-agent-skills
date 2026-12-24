@@ -12,7 +12,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, gate } from '../helpers/run.mjs';
 
@@ -101,26 +101,42 @@ test('every browser gate refuses a path that is not there, by running it', () =>
   assert.deepEqual(bad, [], `gates mishandled a missing path:\n  ${bad.join('\n  ')}`);
 });
 
-test('the brand cards state the gate count the report actually has', () => {
-  /* The cover reads the count out of `accuracy_report.mjs` when it is
-     generated. The social card typed it: the string "52 gates" sat in the
-     generator, so the first gate added after that would have left the card
-     lying on every link unfurl that reads og:image - GitHub, Slack, X,
-     LinkedIn - while the README beside it stayed correct.
-
-     An image is the one surface no gate in this repo renders, which is
-     exactly why the number in it has to be checked from here. The SVG is
-     text; the assertion is cheap. */
+test('the brand cover states the counts the kit actually has', () => {
+  /* The README cover and the social card render from one page,
+     `.github/brand/cover/cover.html`, which build.mjs generates from
+     design-systems/library.json and stats.json. An image is the one surface no
+     gate reads, so the two numbers baked into it are checked here, in the
+     source it is rendered from: the checks the report runs, and the systems
+     the library indexes, and the site captures it shows, each a file in the repo. render.mjs
+     separately refuses a render in which any capture fails to load. */
   const n = checkEntries().length;
-  const cards = ['xias-social.svg', 'xias-cover-dark.svg', 'xias-cover-light.svg'];
+  const html = readFileSync(join(ROOT, '.github', 'brand', 'cover', 'cover.html'), 'utf8');
+  const checks = [...html.matchAll(/(\d+)\s+checks/g)].map(m => Number(m[1]));
+  assert.ok(checks.length > 0, 'cover.html states no check count at all');
+  assert.deepEqual(checks.filter(v => v !== n), [], `cover.html says ${checks.join(', ')} checks; the report has ${n}`);
 
-  for (const f of cards) {
-    const svg = readFileSync(join(ROOT, '.github', 'brand', f), 'utf8');
-    const stated = [...svg.matchAll(/(\d+)\s+(?:objective\s+)?gates/g)].map(m => Number(m[1]));
-    assert.ok(stated.length > 0, `${f} states no gate count at all`);
-    const wrong = stated.filter(v => v !== n);
-    assert.deepEqual(wrong, [], `${f} says ${wrong.join(', ')} gates; the report has ${n}`);
-  }
+  const stats = JSON.parse(readFileSync(join(ROOT, 'stats.json'), 'utf8'));
+  const systems = html.match(/any of ([\d,]+) design systems/);
+  assert.ok(systems, 'cover.html no longer says how many systems the agent builds from');
+  assert.equal(Number(systems[1].replace(/,/g, '')), stats.designSystems.indexed,
+    `cover.html says ${systems[1]} systems; stats.json indexes ${stats.designSystems.indexed}`);
+
+  // The note names how many site captures the wall shows; it must be the
+  // tiles drawn, each tile's file must exist, and no more sites can have
+  // been captured than the library has measured.
+  const tiles = [...html.matchAll(/<img src="(sites\/[\w.-]+\.jpg)"/g)].map(m => m[1]);
+  const said = html.match(/([\d,]+) of the ([\d,]+) live sites/);
+  assert.ok(said, 'cover.html no longer says how many sites it shows');
+  assert.equal(Number(said[1].replace(/,/g, '')), tiles.length, `cover.html says ${said[1]} sites and shows ${tiles.length}`);
+  assert.ok(Number(said[2].replace(/,/g, '')) <= stats.designSystems.measured, `cover.html says ${said[2]} captures; only ${stats.designSystems.measured} systems are measured`);
+  const missing = tiles.filter(f => !existsSync(join(ROOT, '.github', 'brand', 'cover', f)));
+  assert.deepEqual(missing, [], `cover.html shows captures that are not in the repo: ${missing.join(', ')}`);
+
+  // The PNGs print the pinned install command. A release rewrites the pin in
+  // cover.html but not in the images, so render.mjs records the version it drew.
+  const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const drawn = JSON.parse(readFileSync(join(ROOT, '.github', 'brand', 'cover', 'rendered.json'), 'utf8')).version;
+  assert.equal(drawn, version, `the cover PNGs were rendered at ${drawn}, the package is ${version}: run cover/build.mjs and cover/render.mjs`);
 });
 
 test('the brand README states the size every image actually is', () => {
