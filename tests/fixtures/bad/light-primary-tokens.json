@@ -1,0 +1,17 @@
+{
+  "$description": "A light primary (Linear's #e5e5e6) wants dark text on it. A theme that reuses on-action for the destructive button puts that dark text on red. Every other pair passes, so only the destructive pair can reject this.",
+  "semantic": {
+    "surface": { "page": { "$type": "color", "$value": "#08090a" }, "card": { "$type": "color", "$value": "#0f1011" } },
+    "text": {
+      "primary":   { "$type": "color", "$value": "#f7f8f8" },
+      "secondary": { "$type": "color", "$value": "#8a8f98" },
+      "link":      { "$type": "color", "$value": "#7170ff" },
+      "on-action": { "$type": "color", "$value": "#08090a" }
+    },
+    "action": {
+      "primary":     { "$type": "color", "$value": "#e5e5e6" },
+      "destructive": { "$type": "color", "$value": "#dc2626" }
+    },
+    "border": { "strong": { "$type": "color", "$value": "#62666d" } }
+  }
+}

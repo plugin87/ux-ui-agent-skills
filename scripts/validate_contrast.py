@@ -25,7 +25,13 @@ PAIRS = [
     ("semantic.text.secondary", "semantic.surface.page", 4.5, "secondary text on page"),
     ("semantic.text.link",      "semantic.surface.page", 4.5, "link on page"),
     ("semantic.text.on-action", "semantic.action.primary", 4.5, "text on primary action"),
-    ("semantic.text.on-destructive", "semantic.action.destructive", 4.5, "text on destructive action"),
+    # A path may name alternatives, first that resolves wins: a product repo's
+    # design-tokens.json from before on-destructive existed names its red
+    # action.danger and puts on-action on it, and that pair still has to pass.
+    # A leading "?" on the background means a theme with no destructive colour
+    # at all is not failed for it; one that has the colour must pass the pair.
+    ("semantic.text.on-destructive|semantic.text.on-action",
+     "?semantic.action.destructive|semantic.action.danger", 4.5, "text on destructive action"),
     ("semantic.border.strong",  "semantic.surface.page", 3.0, "essential control border (WCAG 1.4.11)"),
 ]
 
@@ -101,13 +107,26 @@ def resolve(data, dotted, overrides=None):
     return _resolve_value(data, node["$value"])
 
 
+def resolve_any(data, paths, overrides=None):
+    """Resolve the first of `a|b|...` that resolves; return (hex, path used)."""
+    for p in paths.split("|"):
+        v = resolve(data, p, overrides)
+        if v is not None:
+            return v, p
+    return None, paths
+
+
 def check(data, overrides, mode, pairs, aaa, required):
     issues = []
     label_kind = "required" if required else "advisory"
     print(f"\n=== {mode} ({label_kind}) ===")
     for fg_path, bg_path, minr, label in pairs:
-        fg = resolve(data, fg_path, overrides)
-        bg = resolve(data, bg_path, overrides)
+        optional_bg = bg_path.startswith("?")
+        fg, fg_path = resolve_any(data, fg_path, overrides)
+        bg, bg_path = resolve_any(data, bg_path.lstrip("?"), overrides)
+        if bg is None and optional_bg:
+            print(f"  n/a  {label}: the theme defines no {bg_path}")
+            continue
         if fg is None or bg is None:
             # A required pair whose tokens are absent measures nothing. Skipping it
             # printed "OK: all required contrast pairs pass" for a file with no tokens
