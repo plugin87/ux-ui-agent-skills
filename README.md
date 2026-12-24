@@ -131,6 +131,68 @@ danger variant everywhere, and loading keeps full strength with a spinner
 instead of borrowing the disabled dimming. Each of those is a rule a gate or the
 critic enforces.
 
+### Pages built with it
+
+Five websites and twenty product screens, each one HTML file on the same token
+theme, each passing the same gates. Click any of them to open it live.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/store/index.html"><img src="examples/thumbs/site-store.png" alt="A furniture shop: product grid, filters and a repairs tile at the end of the row"></a><br><b>Pellwood</b>, furniture store</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/journal/index.html"><img src="examples/thumbs/site-journal.png" alt="A Thai editorial article about homes built to let floodwater through"></a><br><b>แผ่นดินต่ำ</b>, Thai long-form journal</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/gov/index.html"><img src="examples/thumbs/site-gov.png" alt="A Thai government page for renewing a small-shop licence, with the steps and documents listed"></a><br><b>Permit renewal</b>, Thai government service</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/launch/index.html"><img src="examples/thumbs/site-launch.png" alt="A product launch page for a hardware product"></a><br><b>Plinth by Nordun</b>, product launch</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/sites/local/index.html"><img src="examples/thumbs/site-local.png" alt="A Northern Thai restaurant page with menu, hours and location"></a><br><b>Ton Makham</b>, restaurant</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/banking.html"><img src="examples/thumbs/tpl-banking.png" alt="A bank accounts screen with balances and recent transactions"></a><br><b>Harbor Bank</b>, accounts</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/crm.html"><img src="examples/thumbs/tpl-crm.png" alt="A CRM pipeline board of deals by stage"></a><br><b>Cadence CRM</b>, sales pipeline</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/emr.html"><img src="examples/thumbs/tpl-emr.png" alt="A clinical patient chart with vitals, medications and notes"></a><br><b>Meridian Health</b>, patient chart</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/atc.html"><img src="examples/thumbs/tpl-atc.png" alt="An air traffic control approach sector console"></a><br><b>Nordvik Control</b>, air traffic approach</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/genomics.html"><img src="examples/thumbs/tpl-genomics.png" alt="A clinical genomics screen reviewing BRCA2 variants"></a><br><b>Helix Genomics</b>, variant review</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/daw.html"><img src="examples/thumbs/tpl-daw.png" alt="A digital audio workstation session with tracks and a mixer"></a><br><b>Verge Audio</b>, music session</td>
+<td width="33%" valign="top"><a href="https://plugin87.github.io/ux-ui-agent-skills/templates/weather.html"><img src="examples/thumbs/tpl-weather.png" alt="A weather forecaster desk with charts and warnings"></a><br><b>Aldren Head</b>, forecast desk</td>
+</tr>
+</table>
+
+---
+
+## Apply a design system: before and after
+
+`/apply-aesthetic` changes one layer: the tokens. Each page below is the
+reference app above, the same file with the same components and rules, plus one
+style block. `.github/brand/apply/build.mjs` reads every value in that block from
+`design-systems/library/<name>/DESIGN.md`, the spec measured from that brand's
+live site, and types no colour of its own.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Before</b>: the kit's default theme<br><img src=".github/images/reference-app-light.png" alt="The reference Analytics screen in the kit's default theme: white page, blue primary button, gray borders, rounded cards"></td>
+<td width="50%" valign="top"><b>After</b>: Linear<br><img src=".github/images/applied-linear-app.png" alt="The same Analytics screen with Linear's measured tokens: near-black canvas, light gray pill buttons with dark text, hairline borders, a red Delete account button with white text"></td>
+</tr>
+<tr>
+<td valign="top"><b>After</b>: Stripe<br><img src=".github/images/applied-stripe.png" alt="The same Analytics screen with Stripe's measured tokens: navy ink, Stripe purple primary button and toggle, 4px button corners and pale blue borders"></td>
+<td valign="top"><b>After</b>: Vercel<br><img src=".github/images/applied-vercel.png" alt="The same Analytics screen with Vercel's measured tokens: off-white canvas, near-black pill buttons and toggle, gray text and borders"></td>
+</tr>
+</table>
+
+All three pass real-render contrast in every state, axe-core, token by intent,
+spacing and responsive from 280px. The first Linear build did not: Linear's
+primary button is light with dark text, and the kit took the Delete button's
+text from the same token, so it came out dark on red at 4.13:1. Destructive text
+now has its own token, `semantic.text.on-destructive`, and `validate_contrast.py`
+requires it on the destructive colour in both themes.
+
+Two things the swap does not do. The brand faces (Inter Variable, Söhne, Geist)
+are not installed here, so each page falls back to the spec's own stack and then
+the kit's. The input shares the button's radius token, so on Linear and Vercel
+it comes out pill shaped. Neither spec measured an input corner, so whether the
+real sites draw it that way is not verified.
+
 ---
 
 ## What the gates catch

@@ -83,6 +83,10 @@ test('validate_contrast rejects a required pair below WCAG AA', () => {
   rejects(py('validate_contrast.py', [F('bad/low-contrast-tokens.json')]), /body text on page .* < 4\.5/);
 });
 
+test('validate_contrast rejects dark on-action text reused on the destructive red', () => {
+  rejects(py('validate_contrast.py', [F('bad/light-primary-tokens.json')]), /text on destructive action 4\.\d+:1 < 4\.5/);
+});
+
 test('validate_contrast accepts a theme that passes light AND dark', () => {
   accepts(py('validate_contrast.py', [F('good/contrast-tokens.json')]), /all required contrast pairs pass/i);
 });

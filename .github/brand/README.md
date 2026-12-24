@@ -185,3 +185,16 @@ come out of generator scripts rather than an editor, so the maths is
 reproducible and the colours cannot drift from the tokens. The generators are
 not committed; the SVGs are small and readable enough to edit directly, and a
 generator nobody runs is a file that rots.
+
+## Before and after: `apply/`
+
+The README's "Apply a design system" section shows the reference app
+(`examples/sample-app/preview.html`) re-themed by three library specs.
+`node .github/brand/apply/build.mjs` writes `apply/linear-app.html`,
+`apply/stripe.html` and `apply/vercel.html`: each one is `preview.html` plus one
+`<style id="applied">` block that redefines the token layer, with every value
+read from `design-systems/library/<slug>/DESIGN.md` through the `MAP` in the
+script. `node scripts/screenshot_docs.mjs --only=applied-linear-app.png,applied-stripe.png,applied-vercel.png`
+shoots them. `tests/meta/applied-pages.test.mjs` fails if a page drifts from
+`preview.html` or carries a colour its spec does not contain, so re-run the
+build after any change to the reference app.
