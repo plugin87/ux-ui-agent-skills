@@ -1,11 +1,19 @@
 {
-  "_README": "Project-scoped MCP servers, committed to git and shared by the team. NO secrets live here: env values use ${VAR} expansion and are read from each person's environment at runtime. Set FIGMA_API_KEY in your shell/CI before launching. Remove servers you do not use; add personal/optional servers to your gitignored local config instead.",
+  "_README": "Project-scoped MCP servers, committed to git and shared by the team. NO secrets live here: env values use ${VAR} expansion and are read from each person's environment at runtime. Set FIGMA_API_KEY in your shell/CI before launching, and FLOO_KEY too if you keep the optional floo server. Remove servers you do not use; add personal/optional servers to your gitignored local config instead.",
   "mcpServers": {
     "figma": {
       "command": "npx",
       "args": ["-y", "figma-developer-mcp", "--stdio"],
       "env": {
         "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      }
+    },
+    "floo": {
+      "_note": "Optional: remove this block if you do not deploy with Floo. Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Remote Streamable HTTP server, no local command; set FLOO_KEY in your environment. Docs: https://getfloo.com/docs/guides/mcp",
+      "type": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
       }
     }
   }
